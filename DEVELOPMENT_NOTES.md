@@ -58,7 +58,7 @@ Host inspected: macOS 26.7.5 (build 25G450), x86_64. The standard Rollup native 
 
 The lockfile's native package URL and SHA-512 integrity matched the official npm registry metadata for `@rollup/rollup-darwin-x64@4.71.1`. Rollup's official `@rollup/wasm-node` 4.71.1 package is its Node API/CLI distribution with a WASM implementation and no native code. The package manifest uses that same-version package as the `rollup` npm alias so Vite resolves it in place of the blocked native implementation. See the [Rollup architecture notes](https://github.com/rollup/rollup/blob/master/ARCHITECTURE.md) and [migration guide](https://github.com/rollup/rollup/blob/master/docs/migration/index.md).
 
-Earlier baseline verification confirmed the five sections, chronological filing order, Timeline search for S1190, Red Flags evidence, and the rule-based analyst. This final improvement pass has 9 automated tests and was also checked in the browser at desktop and 375 px mobile widths. No production deployment was performed.
+Earlier baseline verification confirmed the five sections, chronological filing order, Timeline search for S1190, Red Flags evidence, and the rule-based analyst. This final improvement pass has 9 automated tests and was also checked in the browser at desktop and 375 px mobile widths. The production application is live at [filesure-company-intelligence-dnxk.vercel.app](https://filesure-company-intelligence-dnxk.vercel.app/).
 
 ## Final product audit fixes
 

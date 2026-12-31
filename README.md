@@ -93,7 +93,7 @@ npm run preview
 
 ## Deployment configuration
 
-The project contains a `vercel.json` SPA rewrite and uses Vite's `dist` output. For a Vercel project, use `npm ci` for installation, `npm run build` for the build command, and `dist` as the output directory. No environment variables or secrets are needed. Deployment has not been performed as part of this handover.
+The project contains a `vercel.json` SPA rewrite and uses Vite's `dist` output. For a Vercel project, use `npm ci` for installation, `npm run build` for the build command, and `dist` as the output directory. No environment variables or secrets are needed. The live application is available at [filesure-company-intelligence-dnxk.vercel.app](https://filesure-company-intelligence-dnxk.vercel.app/).
 
 ## Data limitations
 
