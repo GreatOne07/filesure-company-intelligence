@@ -6,12 +6,12 @@ The included `data/filings.json` is fictional assignment data for Tarangini Pack
 
 ## What the application does
 
-- **Overview:** filing count, latest selected revenue and reported profit, revenue history, recent filings, and review signals.
-- **Financials:** INR-normalized accounts, reported profit margins, available-year revenue changes, original units, and the chosen source filing for each financial year.
+- **Overview:** a one-minute, year-by-year company story above the statistic cards, followed by financial summaries, separate revenue and profit/loss charts, recent filings, and review signals. The story starts with the recorded July 2016 incorporation and covers missing FY 2020–21, reported losses, the S1239 unit question, revised accounts, duplicate S1081, share allotment, director changes, and the loan filing-date inconsistency.
+- **Financials:** INR-normalized accounts, reported profit margins, available-year revenue changes, original units, and the chosen source filing for each financial year. Revenue and profit/loss have separate charts and labeled scales; all nine financial years appear, losses are below zero, and desktop tooltips plus tap/keyboard details show each year’s value.
 - **Timeline:** filing records in filing-date order, with search, pagination, and source details.
 - **Red Flags:** deterministic signals with evidence, linked filing IDs where available, and suggested follow-up checks.
-- **AI Analyst:** deterministic summaries and prompts calculated from the loaded records. No external AI service or model API is used.
-- **JSON import:** replaces the data in the current browser session. The bundled dataset is loaded again after a page reload.
+- **Ask the data:** deterministic summaries and prompts calculated from the loaded records. No external AI service or model API is used.
+- **JSON import:** accepts only a dataset with at least one filing row containing a non-empty form and a valid filed date. Malformed JSON, unsupported shapes, and datasets without a valid row are rejected while the current dataset stays loaded. The bundled dataset is loaded again after a page reload.
 
 ## Project structure
 
@@ -48,20 +48,22 @@ Revenue and profit are read from supported source fields and converted using eac
 | lakhs | × 100,000 |
 | crores | × 10,000,000 |
 
-Missing or unrecognized units produce an unavailable normalized value (`—`); FileSure does not silently assume that an unknown unit is rupees. Original units remain visible in the Financials table. Margins are reported profit ÷ reported revenue × 100. Revenue change is current selected revenue ÷ previous available selected revenue − 1. Missing years are shown as gaps and are never filled with zero or interpolated. A comparison across a missing year is disclosed and is not annualized.
+Missing or unrecognized units produce an unavailable normalized value (`—`); FileSure does not silently assume that an unknown unit is rupees. Original units remain visible in the Financials table. For S1239 only, FileSure also carries a separately labeled analytical interpretation from ₹8.91 lakh / ₹0.77 lakh to ₹8.91 crore / ₹0.77 crore. The UI explains: “Filed as lakh, but it looks like crore. Please verify.” Financials, the Overview story, the review signal, and chart details show filed and analytical interpretations together. The original row remains unchanged. This is plausible because the corrected revenue fits between adjacent account years and preserves the same 8.64% profit margin, but the supplied filing does not verify it. Margins are reported profit ÷ reported revenue × 100. Revenue change is current selected revenue ÷ previous available selected revenue − 1. Missing years are shown as gaps and are never filled with zero or interpolated. A comparison across a missing year is disclosed and is not annualized.
 
 Duplicate IDs whose row contents match after date-format normalization remain visible in source history but contribute one selected account-year value. Distinct rows sharing an ID are surfaced for review. A revised filing is preferred over its earlier filing for annual trends while both remain in source history.
+
+Imports are parsed and checked before any React state is updated. The parser returns the existing filing array on failure, and the UI displays a retryable error without a success state. This avoids losing the active review when a user chooses an empty, malformed, or unsupported file.
 
 ## Review signal rules and boundaries
 
 Signals are deterministic triage rules, not conclusions:
 
-- Absolute revenue change of at least 50% versus the previous available reported year creates a movement signal; at least 80% is marked high priority. The percentage may span multiple financial years and is disclosed as non-annualized when so.
+- Revenue changes of at least 50% in either direction are shown as business-performance signals. Positive growth is informational; a decline of 50–79.99% is a review item, and a decline of at least 80% is high priority. The percentage may span multiple financial years and is disclosed as non-annualized when so.
 - Negative reported profit creates a loss signal.
-- Matching duplicate IDs, revisions, a one-year accounts coverage gap, and a repayment filing dated before a registration filing are surfaced with source evidence.
+- A suspected S1239 unit mismatch, matching duplicate IDs, revisions, a one-year accounts coverage gap, and a repayment filing dated before a registration filing are grouped as data-quality and filing issues with source evidence.
 - Loan chronology compares the filing dates in this dataset. Filing dates may not be transaction dates.
 
-A high-priority label reflects a rule threshold; it does not establish business distress, fraud, or cause. The included dataset reports a large fall in FY 2023–24 revenue and a large following rebound. The source data alone cannot explain those movements.
+A high-priority label reflects a rule threshold; it does not establish business distress, fraud, or cause. The S1239 correction changes the analytical trend and is explicitly unverified; compare the source filing with its underlying accounts before relying on it.
 
 ## Requirements and local development
 
